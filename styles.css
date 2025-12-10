@@ -1,0 +1,242 @@
+/* ============================================
+     PREMIUM DARK PORTFOLIO THEME (REVAMPED)
+   ============================================ */
+
+:root {
+  --bg: #0d0f17;
+  --bg-secondary: #151823;
+  --panel: rgba(22, 25, 34, 0.75);
+  --panel-solid: #1b1f2b;
+  --panel-hover: rgba(255,255,255,0.06);
+
+  --text: #ffffff;
+  --muted: #b4b8c6;
+  --accent: #6ea8ff;
+  --accent-2: #ff7ad9;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+
+  --container: 1080px;
+
+  --shadow-soft: 0 12px 28px rgba(0,0,0,0.35);
+  --shadow-strong: 0 20px 40px rgba(0,0,0,0.55);
+
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* ---------------- GLOBAL ---------------- */
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #06070a, #0d0f17 50%, #121521 100%);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+/* Smooth fade-up animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  width: clamp(320px, 88%, var(--container));
+  margin: auto;
+  padding: 1.8rem 1.2rem;
+  animation: fadeUp .6s ease-out;
+}
+
+/* ---------------- HEADER ---------------- */
+
+.site-header {
+  background: rgba(15, 17, 25, 0.55);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 0.2rem 0;
+  transition: 0.35s ease;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 1.55rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #6ea8ff, #ff7ad9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.brand:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.nav {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.nav-btn {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,0.07);
+  color: var(--text);
+  padding: .55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s ease;
+  backdrop-filter: blur(6px);
+}
+
+.nav-btn:hover {
+  background: var(--panel-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(110,168,255,0.4);
+}
+
+.nav-btn.active {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 0 18px rgba(255,122,217,0.45);
+}
+
+/* ---------------- SECTIONS ---------------- */
+
+.page {
+  display: none;
+  padding-top: 1.7rem;
+}
+.page.active {
+  display: block;
+}
+
+/* ---------------- CARDS ---------------- */
+
+.card {
+  background: var(--panel-solid);
+  border-radius: var(--radius);
+  padding: 1.7rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: var(--shadow-soft);
+  transition: 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glass glow on hover */
+.card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05), transparent 55%);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-strong);
+}
+
+h1, h2 {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.15rem;
+  background: linear-gradient(90deg, #7fb0ff, #ff8cdd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  color: var(--accent);
+  font-size: 1.35rem;
+  margin-bottom: .7rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------------- BIO TABLE ---------------- */
+
+.bio-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.4rem;
+}
+
+.bio-table th {
+  width: 30%;
+  padding: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-2);
+  font-size: 1rem;
+}
+
+.bio-table td {
+  padding: 0.7rem;
+  color: #e6e9f2;
+  font-size: 0.97rem;
+}
+
+.bio-table tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+  border-radius: var(--radius);
+}
+
+/* ---------------- LINKS ---------------- */
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+a:hover {
+  text-shadow: 0 0 10px var(--accent);
+  filter: brightness(1.2);
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.site-footer {
+  text-align: center;
+  padding: 1.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 2.4rem;
+  opacity: 0.85;
+}
